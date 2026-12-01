@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RRCAPS | Gorras Exclusivas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Russo+One&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero">
+  <div class="brand-logo-wrap">
+    <img src="rrcapslogo.jpg" alt="Logo RRCAPS">
+  </div>
+
+  <div class="brand-svg-wrap">
+    <svg viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#f0ede8"/>
+          <stop offset="50%" style="stop-color:#ffffff"/>
+          <stop offset="100%" style="stop-color:#c0392b"/>
+        </linearGradient>
+        <filter id="txtShadow" x="-5%" y="-5%" width="115%" height="150%">
+          <feDropShadow dx="3" dy="3" stdDeviation="0" flood-color="#c0392b" flood-opacity="0.65"/>
+          <feDropShadow dx="6" dy="6" stdDeviation="0" flood-color="#c0392b" flood-opacity="0.2"/>
+        </filter>
+      </defs>
+      <text x="280" y="98" font-family="'Caveat', cursive" font-size="108" font-weight="700" letter-spacing="4" fill="url(#brandGrad)" filter="url(#txtShadow)" text-anchor="middle">RRCAPS</text>
+    </svg>
+  </div>
+
+  <div class="brand-line">
+    <div class="brand-dash"></div>
+    <span class="brand-sub">Gorras Exclusivas · Cereté, Córdoba</span>
+    <div class="brand-dash"></div>
+  </div>
+
+  <p class="hero-desc">
+    Tienda virtual ubicada en <strong>Cereté, Córdoba</strong>, donde manejamos colección de gorras <em>exclusivas y limitadas</em>. Aquí abajo tenemos la colección disponible — <strong>entra y elige la tuya.</strong>
+  </p>
+
+  <div class="filter-container">
+    <button class="filter-btn active" data-filter="all">Todas</button>
+    <button class="filter-btn" data-filter="belicas">Bélicas</button>
+    <button class="filter-btn" data-filter="importadas">Urbana / Importada</button>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <span class="divider-label">Catálogo en Stock</span>
+  <div class="divider-line"></div>
+</div>
+
+<div class="grid">
+  <p style="color:#888;grid-column:1/-1;text-align:center;padding:40px 0;">Cargando catálogo...</p>
+</div>
+
+<div class="modal-overlay" id="productModal">
+  <div class="modal-container">
+    <button class="modal-close" id="closeModal">&times;</button>
+
+    <div class="modal-viewer">
+      <button class="modal-nav prev" id="prevBtn">&#10094;</button>
+      <img src="" alt="Gorra Vista" id="modalImg">
+      <button class="modal-nav next" id="nextBtn">&#10095;</button>
+    </div>
+
+    <div class="modal-details">
+      <div class="modal-title" id="modalTitle">NOMBRE DE LA GORRA</div>
+      <div class="modal-price" id="modalPrice">$00 MIL</div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <a href="https://www.instagram.com/rrcaps__/" class="footer-ig" target="_blank">
+    <div class="ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.012-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163C8.741 0 8.332.014 7.052.072 2.695.272.273 2.69.073 7.052.014 8.332 0 8.741 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98C8.332 23.986 8.741 24 12 24s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.668-.072-4.948C23.73 2.69 21.308.273 16.949.073 15.669.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></div>
+    @rrcaps__
+  </a>
+  <p class="footer-copy">© 2026 RRCAPS · Cereté, Córdoba</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

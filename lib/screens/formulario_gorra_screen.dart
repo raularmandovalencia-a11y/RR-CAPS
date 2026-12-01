@@ -43,7 +43,7 @@ class _FormularioGorraScreenState extends ConsumerState<FormularioGorraScreen> {
   late final TextEditingController _nombre;
   late final TextEditingController _precio;
   late final TextEditingController _stock;
-  late final TextEditingController _categoria;
+  late String _categoria;
   late final TextEditingController _descripcion;
   late final TextEditingController _promocion;
   late bool _disponible;
@@ -60,7 +60,7 @@ class _FormularioGorraScreenState extends ConsumerState<FormularioGorraScreen> {
     _nombre = TextEditingController(text: g?.nombre ?? '');
     _precio = TextEditingController(text: g?.precio.toString() ?? '');
     _stock = TextEditingController(text: g?.stock.toString() ?? '');
-    _categoria = TextEditingController(text: g?.categoria ?? '');
+    _categoria = Gorra.normalizarCategoria(g?.categoria ?? '');
     _descripcion = TextEditingController(text: g?.descripcion ?? '');
     _promocion = TextEditingController(text: g?.promocion ?? '');
     _disponible = g?.disponible ?? true;
@@ -72,7 +72,6 @@ class _FormularioGorraScreenState extends ConsumerState<FormularioGorraScreen> {
     _nombre.dispose();
     _precio.dispose();
     _stock.dispose();
-    _categoria.dispose();
     _descripcion.dispose();
     _promocion.dispose();
     super.dispose();
@@ -142,7 +141,7 @@ class _FormularioGorraScreenState extends ConsumerState<FormularioGorraScreen> {
           nombre: _nombre.text.trim(),
           precio: int.parse(_precio.text.trim()),
           stock: int.parse(_stock.text.trim()),
-          categoria: _categoria.text.trim(),
+          categoria: _categoria,
           descripcion: _descripcion.text.trim(),
           promocion: _promocion.text.trim(),
           disponible: _disponible,
@@ -156,7 +155,7 @@ class _FormularioGorraScreenState extends ConsumerState<FormularioGorraScreen> {
           nombre: _nombre.text.trim(),
           precio: int.parse(_precio.text.trim()),
           stock: int.parse(_stock.text.trim()),
-          categoria: _categoria.text.trim(),
+          categoria: _categoria,
           descripcion: _descripcion.text.trim(),
           promocion: _promocion.text.trim(),
           disponible: _disponible,
@@ -253,12 +252,20 @@ class _FormularioGorraScreenState extends ConsumerState<FormularioGorraScreen> {
                   ],
                 ),
                 const SizedBox(height: 16),
-                TextFormField(
-                  controller: _categoria,
+                DropdownButtonFormField<String>(
+                  initialValue: _categoria,
+                  dropdownColor: Calle.concreto,
                   decoration: const InputDecoration(
-                    labelText: 'Categoría',
-                    hintText: 'Ejemplo: Snapback, Trucker, 5G',
+                    labelText: 'Categoría (filtro de la tienda)',
                   ),
+                  items: [
+                    for (final MapEntry<String, String> c
+                        in Gorra.categorias.entries)
+                      DropdownMenuItem<String>(value: c.key, child: Text(c.value)),
+                  ],
+                  onChanged: (String? valor) {
+                    if (valor != null) setState(() => _categoria = valor);
+                  },
                 ),
                 const SizedBox(height: 16),
                 TextFormField(

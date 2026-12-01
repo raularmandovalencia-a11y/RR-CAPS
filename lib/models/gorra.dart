@@ -21,7 +21,19 @@ class Gorra {
     required this.promocion,
   });
 
+  static const Map<String, String> categorias = {
+    'belicas': 'Bélicas',
+    'importadas': 'Urbana / Importada',
+  };
+
+  static String normalizarCategoria(String texto) {
+    final String limpio = texto.trim().toLowerCase().replaceAll('é', 'e');
+    return limpio.startsWith('belic') ? 'belicas' : 'importadas';
+  }
+
   String get imagen1 => imagenes.isEmpty ? '' : imagenes.first;
+
+  String get categoriaNombre => categorias[normalizarCategoria(categoria)]!;
 
   factory Gorra.fromMap(Map<String, dynamic> mapa) {
     final List<String> imagenes = [

@@ -244,19 +244,18 @@ class _FotoGorra extends StatelessWidget {
                   ),
                 ),
               ),
-            if (gorra.categoria.isNotEmpty)
-              Positioned(
-                top: 12,
-                right: 10,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  color: Calle.asfalto.withValues(alpha: 0.8),
-                  child: Text(
-                    gorra.categoria.toUpperCase(),
-                    style: Calle.tag(size: 11, color: Calle.tiza),
-                  ),
+            Positioned(
+              top: 12,
+              right: 10,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                color: Calle.asfalto.withValues(alpha: 0.8),
+                child: Text(
+                  gorra.categoriaNombre.toUpperCase(),
+                  style: Calle.tag(size: 11, color: Calle.tiza),
                 ),
               ),
+            ),
             if (gorra.imagenes.length > 1)
               Positioned(
                 bottom: 10,
